@@ -1,0 +1,49 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">✍️ Publier un nouvel article</h1>
+    
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+      
+      <div class="form-control w-full">
+        <label class="label text-gray-700 font-medium mb-1">Titre</label>
+        <input type="text" name="{{ form.titre.name }}" 
+               value="{{ form.titre.value|default:'' }}"
+               class="input input-bordered w-full bg-gray-50 text-gray-900 border-gray-300 focus:bg-white focus:border-indigo-500 focus:ring-indigo-500 rounded-lg">
+        {% if form.titre.errors %}<span class="text-red-500 text-sm mt-1">{{ form.titre.errors }}</span>{% endif %}
+      </div>
+      
+      <div class="form-control w-full">
+        <label class="label text-gray-700 font-medium mb-1">Contenu</label>
+        <textarea name="{{ form.contenu.name }}" 
+                  rows="8"
+                  class="textarea textarea-bordered w-full bg-gray-50 text-gray-900 border-gray-300 focus:bg-white focus:border-indigo-500 focus:ring-indigo-500 rounded-lg">{{ form.contenu.value|default:'' }}</textarea>
+        {% if form.contenu.errors %}<span class="text-red-500 text-sm mt-1">{{ form.contenu.errors }}</span>{% endif %}
+      </div>
+      
+      <div class="form-control w-full">
+        <label class="label text-gray-700 font-medium mb-1">Auteur</label>
+        <input type="text" name="{{ form.auteur.name }}" 
+               value="{{ form.auteur.value|default:'' }}"
+               class="input input-bordered w-full bg-gray-50 text-gray-900 border-gray-300 focus:bg-white focus:border-indigo-500 focus:ring-indigo-500 rounded-lg">
+      </div>
+      
+      <div class="form-control w-full">
+        <label class="label text-gray-700 font-medium mb-1">Image de couverture</label>
+        <input type="file" name="{{ form.image.name }}" 
+               class="file-input file-input-bordered w-full bg-gray-50 border-gray-300 focus:outline-none rounded-lg text-gray-900">
+        <p class="text-xs text-gray-400 mt-1">Formats acceptés : JPG, PNG, GIF.</p>
+      </div>
+      
+      <div class="pt-4">
+        <button type="submit" class="btn btn-primary w-full rounded-full py-3 bg-indigo-600 hover:bg-indigo-700 border-0 text-white shadow-sm hover:shadow-md transition-all">
+          Publier l'article
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
